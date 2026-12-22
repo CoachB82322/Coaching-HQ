@@ -1,0 +1,10 @@
+const test=require('node:test');const assert=require('node:assert/strict');
+const {split,metrics,format,makeEvent,predictionFromSplits}=require('./timing');
+const athlete=()=>({start:1000,finished:false,splits:[]});
+test('400m split and projection in 1500m',()=>{const a=split(athlete(),73000,1500,400);assert.equal(a.splits[0].distance,400);assert.equal(metrics(a,1500).prediction,270000);});
+test('final short segment works',()=>{let a=split(athlete(),61000,1500,400);a=split(a,121000,1500,400);a=split(a,181000,1500,400);a=split(a,226000,1500,400);assert.equal(a.splits.at(-1).segment,300);assert.equal(a.finished,true);assert.equal(predictionFromSplits(a.splits,1500),225000);});
+test('no repeated split after finish',()=>{const a=split(athlete(),3000,200,400);assert.deepEqual(split(a,4000,200,400),a);});
+test('finish overrides next interval',()=>{const a=split(athlete(),91000,1000,400,true);assert.equal(a.splits[0].distance,1000);});
+test('reject out-of-order taps',()=>{const a=split(athlete(),1000,800,400);assert.equal(a.splits.length,0);});
+test('format with hundredths',()=>{assert.equal(format(72123),'1:12.12');assert.equal(format(null),'—');});
+test('event identity is durable for retry',()=>{const e=makeEvent({sessionId:'s',athleteId:'a',deviceId:'d',eventId:'e',type:'split',distanceM:400,elapsedMs:12345.67});assert.equal(e.device_event_id,'e');assert.equal(e.elapsed_ms,12346);});

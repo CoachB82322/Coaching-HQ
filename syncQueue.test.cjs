@@ -1,0 +1,5 @@
+const test=require('node:test');const assert=require('node:assert/strict');
+// Compile the simple ESM module to CJS for standalone node tests without Babel.
+const fs=require('fs'),vm=require('vm');const source=fs.readFileSync(__dirname+'/syncQueue.js','utf8').replace(/export async function /g,'async function ');const ctx={};vm.runInNewContext(source+';globalThis.api={readQueue,enqueue,flushQueue}',ctx);const {readQueue,enqueue,flushQueue}=ctx.api;
+const store=new Map();const storage={getItem:async k=>store.get(k),setItem:async(k,v)=>store.set(k,v)};
+test('queue retries and deduplicates stable event identifiers',async()=>{const e={device_event_id:'x',session_id:'s'};assert.equal(await enqueue(storage,e),1);assert.equal(await enqueue(storage,e),1);let failed=true;const client={from:()=>({upsert:async()=>failed?{error:new Error('offline')}:{error:null}})};assert.equal((await flushQueue(storage,client)).pending,1);failed=false;assert.equal((await flushQueue(storage,client)).uploaded,1);assert.equal((await readQueue(storage)).length,0);});

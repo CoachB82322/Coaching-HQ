@@ -1,0 +1,3 @@
+const test=require('node:test'),assert=require('node:assert/strict');const {createClock}=require('./clock');
+test('elapsed is independent of wall-clock edits within current runtime',()=>{let mono=500,wall=1000000;const clock=createClock(()=>mono,()=>wall);assert.equal(clock.now(),1000000);mono+=120000;wall-=3600000;assert.equal(clock.now(),1120000);mono+=500;wall+=7200000;assert.equal(clock.now(),1120500);});
+test('monotonic anomalies never rewind elapsed',()=>{let mono=500;const clock=createClock(()=>mono,()=>50000);mono=700;assert.equal(clock.now(),50200);mono=550;assert.equal(clock.now(),50200);});
