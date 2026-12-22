@@ -1,0 +1,9 @@
+node_modules/
+.expo/
+dist/
+web-build/
+.env
+.env.*
+!.env.example
+*.log
+coaching-hq-v0.4-update.zip

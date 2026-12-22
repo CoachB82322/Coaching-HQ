@@ -1,26 +1,27 @@
 {
   "name": "coaching-hq",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "main": "expo/AppEntry.js",
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "test": "node --test timing.test.js clock.test.js syncQueue.test.cjs"
+    "test": "node --test timing.test.js clock.test.js syncQueue.test.cjs workout.test.js"
   },
   "dependencies": {
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "@supabase/supabase-js": "^2.57.0",
     "expo": "~54.0.0",
+    "expo-crypto": "~15.0.0",
+    "expo-file-system": "~19.0.0",
+    "expo-keep-awake": "~15.0.0",
+    "expo-sharing": "~14.0.0",
     "react": "19.1.0",
     "react-native": "0.81.5",
-    "@react-native-async-storage/async-storage": "2.2.0",
-    "expo-file-system": "~19.0.0",
-    "expo-sharing": "~14.0.0",
-    "expo-keep-awake": "~15.0.0",
-    "xlsx": "^0.18.5",
-    "@supabase/supabase-js": "^2.57.0",
+    "react-native-get-random-values": "~1.11.0",
+    "react-native-safe-area-context": "~5.6.0",
     "react-native-url-polyfill": "^2.0.0",
-    "expo-crypto": "~15.0.0",
-    "react-native-get-random-values": "~1.11.0"
+    "xlsx": "^0.18.5"
   }
 }

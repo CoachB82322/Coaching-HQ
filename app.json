@@ -1,1 +1,23 @@
-{"expo":{"name":"Coaching HQ","slug":"coaching-hq","scheme":"coachinghq","version":"0.3.0","orientation":"portrait","userInterfaceStyle":"dark","ios":{"supportsTablet":true,"bundleIdentifier":"com.coachinghq.track"},"android":{"package":"com.coachinghq.track","permissions":[]},"plugins":["expo-keep-awake"]}}
+{
+  "expo": {
+    "name": "Coaching HQ",
+    "slug": "coaching-hq",
+    "scheme": "coachinghq",
+    "version": "0.4.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.coachinghq.track"
+    },
+    "android": {
+      "package": "com.coachinghq.track",
+      "permissions": []
+    },
+    "extra": {
+      "eas": {
+        "projectId": "b26d84db-ece3-4099-90d2-029711381519"
+      }
+    }
+  }
+}
